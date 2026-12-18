@@ -189,15 +189,35 @@ class JournalEntriesSink(QbwcTxnUpsertBatchSink):
 
 class ReceivePaymentsSink(QbwcTxnUpsertBatchSink):
     """AR: applies customer payments to invoices (ReceivePaymentAdd).
+
+    SetCredit.CreditTxnID is the credit_memo externalId (Re-Leased Id); nested
+    relation_fields resolve it to the QBD credit memo TxnID.
     """
 
     name = "receive_payment"
     qbxml_entity = "ReceivePayment"
+    relation_fields = [
+        {
+            "field": "CreditTxnID",
+            "objectName": "credit_memo",
+            "path": "$.AppliedToTxnAdd[*].SetCredit",
+        }
+    ]
 
 
 class BillPaymentChecksSink(QbwcTxnUpsertBatchSink):
     """AP: applies vendor check payments to bills (BillPaymentCheckAdd).
+
+    SetCredit.CreditTxnID is the vendor_credit externalId (Re-Leased Id); nested
+    relation_fields resolve it to the QBD vendor credit TxnID.
     """
 
     name = "bill_payment_check"
     qbxml_entity = "BillPaymentCheck"
+    relation_fields = [
+        {
+            "field": "CreditTxnID",
+            "objectName": "vendor_credit",
+            "path": "$.AppliedToTxnAdd[*].SetCredit",
+        }
+    ]

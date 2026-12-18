@@ -85,6 +85,24 @@ def test_txn_sink_lookup_fields(sink_cls, name, entity, id_field, target_config)
     assert sink.lookup_fields == [("TxnID", "TxnID"), ("RefNumber", "RefNumber")]
 
 
+def test_payment_sinks_set_credit_relation_fields():
+    """SetCredit.CreditTxnID resolves via nested relation_fields."""
+    assert ReceivePaymentsSink.relation_fields == [
+        {
+            "field": "CreditTxnID",
+            "objectName": "credit_memo",
+            "path": "$.AppliedToTxnAdd[*].SetCredit",
+        }
+    ]
+    assert BillPaymentChecksSink.relation_fields == [
+        {
+            "field": "CreditTxnID",
+            "objectName": "vendor_credit",
+            "path": "$.AppliedToTxnAdd[*].SetCredit",
+        }
+    ]
+
+
 def test_merge_for_mod_uses_txn_id(target_config):
     """Transactional merge keeps TxnID and EditSequence from the queried record."""
     sink = make_sink(InvoicesSink, target_config)

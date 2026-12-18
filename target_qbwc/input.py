@@ -26,10 +26,10 @@ STREAM_ORDER: tuple[str, ...] = (
     "invoice",
     "credit_memo",
     "bill",
-    "receive_payment",  # AR — after invoices
-    "bill_payment_check",  # AP — after bills
+    "vendor_credit",  # before bill_payment_check for SetCredit applies
+    "receive_payment",  # AR — after invoices / credit_memo
+    "bill_payment_check",  # AP — after bills / vendor_credit
     "sales_receipt",
-    "vendor_credit",
     "journal_entry",
 )
 
